@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import {
 		cardLabel,
 		sameCard,
@@ -8,7 +8,7 @@
 		SUIT_SYMBOLS,
 		isRedSuit,
 		type Card
-	} from '$lib/domain/cards.js';
+	} from '#lib/domain/cards.js';
 	import {
 		currentSeat,
 		declineRob,
@@ -20,19 +20,19 @@
 		startGame,
 		type CompletedTrick,
 		type GameState
-	} from '$lib/domain/game-state.js';
-	import { analyzePlays } from '$lib/domain/rules-engine.js';
-	import { createRng } from '$lib/domain/rng.js';
-	import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-	import { explainTrick } from '$lib/domain/trick.js';
-	import { chooseCard, chooseRob } from '$lib/ai/heuristic.js';
-	import ArmedButton from '$lib/ui/ArmedButton.svelte';
-	import BackLink from '$lib/ui/BackLink.svelte';
-	import HelpDisclosure from '$lib/ui/HelpDisclosure.svelte';
-	import PlayingCard from '$lib/ui/PlayingCard.svelte';
-	import TrumpRankingHelp from '$lib/ui/TrumpRankingHelp.svelte';
-	import { PERSONA_AVATARS } from '$lib/ui/personas.js';
-	import { loadGame, saveGame, loadPlayStats, savePlayStats } from '$lib/ui/persistence.js';
+	} from '#lib/domain/game-state.js';
+	import { analyzePlays } from '#lib/domain/rules-engine.js';
+	import { createRng } from '#lib/domain/rng.js';
+	import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+	import { explainTrick } from '#lib/domain/trick.js';
+	import { chooseCard, chooseRob } from '#lib/ai/heuristic.js';
+	import ArmedButton from '#lib/ui/ArmedButton.svelte';
+	import BackLink from '#lib/ui/BackLink.svelte';
+	import HelpDisclosure from '#lib/ui/HelpDisclosure.svelte';
+	import PlayingCard from '#lib/ui/PlayingCard.svelte';
+	import TrumpRankingHelp from '#lib/ui/TrumpRankingHelp.svelte';
+	import { PERSONA_AVATARS } from '#lib/ui/personas.js';
+	import { loadGame, saveGame, loadPlayStats, savePlayStats } from '#lib/ui/persistence.js';
 
 	const scheme = STANDARD_SCHEME;
 	const rng = createRng();
@@ -271,7 +271,7 @@
 </svelte:head>
 
 <main>
-	<BackLink href="{base}/" label="Home" />
+	<BackLink href={resolve('/')} label="Home" />
 
 	{#if game === null}
 		<header>
@@ -298,8 +298,8 @@
 				Start
 			</button>
 			<p class="config-link-wrap">
-				<a class="config-link" href="{base}/play/config">Configure →</a>
-				<a class="config-link" href="{base}/play/stats">Stats →</a>
+				<a class="config-link" href={resolve('/play/config')}>Configure →</a>
+				<a class="config-link" href={resolve('/play/stats')}>Stats →</a>
 			</p>
 		</section>
 	{:else}

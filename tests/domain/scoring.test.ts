@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { parseCardId } from '$lib/domain/cards.js';
-import type { CompletedTrick } from '$lib/domain/game-state.js';
-import { gameWinner, scoreHand } from '$lib/domain/scoring.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
+import { parseCardId } from '#lib/domain/cards.js';
+import type { CompletedTrick } from '#lib/domain/game-state.js';
+import { gameWinner, scoreHand } from '#lib/domain/scoring.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
 
 const scheme = STANDARD_SCHEME;
 

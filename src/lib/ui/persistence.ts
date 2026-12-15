@@ -4,22 +4,22 @@
  * it just returns defaults.
  */
 
-import { browser } from '$app/environment';
-import type { Suit } from '$lib/domain/cards.js';
-import { isPlausibleGameState, isGameOver, type GameState } from '$lib/domain/game-state.js';
+import { browser } from '$app/env';
+import type { Suit } from '#lib/domain/cards.js';
+import { isPlausibleGameState, isGameOver, type GameState } from '#lib/domain/game-state.js';
 import {
 	isPlausibleAuctionState,
 	isAuctionGameOver,
 	HUMAN_SEAT,
 	type AuctionGameState
-} from '$lib/domain/auction-game-state.js';
+} from '#lib/domain/auction-game-state.js';
 import {
 	defaultAuctionConfig,
 	defaultSettingValues,
 	normalizeAuctionConfig,
 	type AuctionConfig,
 	type AuctionSettingValues
-} from '$lib/domain/auction-config.js';
+} from '#lib/domain/auction-config.js';
 
 export type TrumpChoice = Suit | 'random';
 

@@ -8,12 +8,12 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { card, cardLabel, sameCard, type Card, type Suit } from '$lib/domain/cards.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { shuffledDeck } from '$lib/domain/deck.js';
-import { createRng } from '$lib/domain/rng.js';
-import { trickWinnerMulti } from '$lib/domain/trick.js';
-import { isTrump, trumpStrength, plainStrength } from '$lib/domain/trump-scheme.js';
+import { card, cardLabel, sameCard, type Card, type Suit } from '#lib/domain/cards.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { shuffledDeck } from '#lib/domain/deck.js';
+import { createRng } from '#lib/domain/rng.js';
+import { trickWinnerMulti } from '#lib/domain/trick.js';
+import { isTrump, trumpStrength, plainStrength } from '#lib/domain/trump-scheme.js';
 
 /**
  * Effective winning strength of a card in a trick whose led suit is `ledSuit`:

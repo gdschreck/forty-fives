@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { card, cardId, parseCardId, sameCard, type Card } from '$lib/domain/cards.js';
+import { card, cardId, parseCardId, sameCard, type Card } from '#lib/domain/cards.js';
 import {
 	analyzeCurrent,
 	currentSeat,
@@ -13,9 +13,9 @@ import {
 	startGame,
 	SEATS,
 	type GameState
-} from '$lib/domain/game-state.js';
-import { createRng } from '$lib/domain/rng.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
+} from '#lib/domain/game-state.js';
+import { createRng } from '#lib/domain/rng.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
 
 const scheme = STANDARD_SCHEME;
 const h = (...ids: string[]): Card[] => ids.map(parseCardId);

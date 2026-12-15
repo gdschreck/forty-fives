@@ -5,9 +5,9 @@
  * tests drive the decision functions with real game states and a fake clock.
  */
 import { describe, it, expect } from 'vitest';
-import type { Card } from '$lib/domain/cards.js';
-import { createRng } from '$lib/domain/rng.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
+import type { Card } from '#lib/domain/cards.js';
+import { createRng } from '#lib/domain/rng.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
 import {
 	startAuction,
 	placeBid,
@@ -20,7 +20,7 @@ import {
 	analyzeCurrent,
 	isAuctionGameOver,
 	type AuctionGameState
-} from '$lib/domain/auction-game-state.js';
+} from '#lib/domain/auction-game-state.js';
 import {
 	startGame,
 	declineRob,
@@ -30,7 +30,7 @@ import {
 	currentSeat as currentSeat1v1,
 	analyzeCurrent as analyzeCurrent1v1,
 	type GameState
-} from '$lib/domain/game-state.js';
+} from '#lib/domain/game-state.js';
 import {
 	expireFinishedAuctionGame,
 	expireFinishedGame,
@@ -39,7 +39,7 @@ import {
 	FINISHED_GAME_TTL_MS,
 	type SavedAuctionGame,
 	type SavedGame
-} from '$lib/ui/persistence.js';
+} from '#lib/ui/persistence.js';
 
 const scheme = STANDARD_SCHEME;
 

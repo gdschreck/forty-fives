@@ -10,7 +10,7 @@ Auction Forty-Fives reuses the shared card/scheme/rules/trick layer; its game-sp
 
 ## Node version (required)
 
-Node must satisfy the `engines` range in `package.json` (currently `^20.19 || ^22.12 || >=24`, mirroring `@sveltejs/vite-plugin-svelte` — note it excludes the odd-numbered Node 23). `engine-strict=true` is set, so a non-matching Node fails fast — that is deliberate; do not bypass it with `--force` or by relaxing `.npmrc`, and do not loosen the `engines` range. The machine's default `node` satisfies the range, so run npm/node commands plainly.
+Node must satisfy the `engines` range in `package.json` (currently `^22.17 || >=24` for SvelteKit 3 and Vite). Use Node 24 if the default is too old. `engine-strict=true` is set, so a non-matching Node fails fast — that is deliberate; do not bypass it with `--force` or by relaxing `.npmrc`, and do not loosen the `engines` range.
 
 ## Commands
 

@@ -6,9 +6,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { createRng } from '$lib/domain/rng.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { card, type Card } from '$lib/domain/cards.js';
+import { createRng } from '#lib/domain/rng.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { card, type Card } from '#lib/domain/cards.js';
 import {
 	startAuction,
 	placeBid,
@@ -21,7 +21,7 @@ import {
 	nextHand,
 	currentSeat,
 	type AuctionGameState
-} from '$lib/domain/auction-game-state.js';
+} from '#lib/domain/auction-game-state.js';
 import {
 	estimateBid,
 	chooseBid,
@@ -29,10 +29,10 @@ import {
 	chooseKittyDiscards,
 	chooseDraw,
 	chooseCardAuction
-} from '$lib/ai/auction-ai.js';
-import { defaultSettingValues, type AuctionSettingValues } from '$lib/domain/auction-config.js';
-import { handsPerGame } from '$lib/domain/auction-scoring.js';
-import { MIN_BID } from '$lib/domain/bidding.js';
+} from '#lib/ai/auction-ai.js';
+import { defaultSettingValues, type AuctionSettingValues } from '#lib/domain/auction-config.js';
+import { handsPerGame } from '#lib/domain/auction-scoring.js';
+import { MIN_BID } from '#lib/domain/bidding.js';
 
 const scheme = STANDARD_SCHEME;
 

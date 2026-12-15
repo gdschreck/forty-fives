@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 </script>
 
 <svelte:head>
@@ -17,7 +17,7 @@
 	</header>
 
 	<nav class="modes" aria-label="Choose a mode">
-		<a class="mode" href="{base}/trainer">
+		<a class="mode" href={resolve('/trainer')}>
 			<span class="mode-icon" aria-hidden="true">🎓</span>
 			<span class="mode-text">
 				<span class="mode-title">Learn Ranking</span>
@@ -27,7 +27,7 @@
 				</span>
 			</span>
 		</a>
-		<a class="mode" href="{base}/play">
+		<a class="mode" href={resolve('/play')}>
 			<span class="mode-icon" aria-hidden="true">🂠</span>
 			<span class="mode-text">
 				<span class="mode-title">Play Forty-Fives</span>
@@ -36,7 +36,7 @@
 				</span>
 			</span>
 		</a>
-		<a class="mode" href="{base}/auction">
+		<a class="mode" href={resolve('/auction')}>
 			<span class="mode-icon" aria-hidden="true">🃏</span>
 			<span class="mode-text">
 				<span class="mode-title">Play Auction</span>
@@ -48,9 +48,9 @@
 	</nav>
 
 	<nav class="site-footer" aria-label="More">
-		<a class="about-link" href="{base}/faq">FAQ</a>
-		<a class="about-link" href="{base}/about">About</a>
-		<a class="about-link" href="{base}/feedback">Feedback</a>
+		<a class="about-link" href={resolve('/faq')}>FAQ</a>
+		<a class="about-link" href={resolve('/about')}>About</a>
+		<a class="about-link" href={resolve('/feedback')}>Feedback</a>
 	</nav>
 </main>
 

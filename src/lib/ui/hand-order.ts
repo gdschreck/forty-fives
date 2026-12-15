@@ -9,9 +9,9 @@
  * reaches the non-trump branch, so every non-trump card has a defined
  * `plainStrength` (no null to guard).
  */
-import type { Card, Suit } from '$lib/domain/cards.js';
-import type { TrumpScheme } from '$lib/domain/trump-scheme.js';
-import { isTrump, trumpStrength, plainStrength } from '$lib/domain/trump-scheme.js';
+import type { Card, Suit } from '#lib/domain/cards.js';
+import type { TrumpScheme } from '#lib/domain/trump-scheme.js';
+import { isTrump, trumpStrength, plainStrength } from '#lib/domain/trump-scheme.js';
 
 /** Non-trump suit display order: alphabetical (TODO-052). */
 const SUIT_ORDER: readonly Suit[] = ['clubs', 'diamonds', 'hearts', 'spades'];

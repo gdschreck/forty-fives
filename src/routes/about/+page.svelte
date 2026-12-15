@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 
 	// Injected at build time by Vite `define` (see vite.config.ts / TODO-006).
 	const version = __APP_VERSION__;
@@ -45,7 +45,7 @@
 		</p>
 	</section>
 
-	<p class="note"><a href="{base}/">← Home</a></p>
+	<p class="note"><a href={resolve('/')}>← Home</a></p>
 </main>
 
 <style>

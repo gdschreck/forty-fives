@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { SUITS, SUIT_NAMES, SUIT_SYMBOLS, cardLabel, isRedSuit } from '$lib/domain/cards.js';
-	import { createRng } from '$lib/domain/rng.js';
-	import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-	import { generateQuestion, type Question } from '$lib/domain/trainer.js';
-	import type { TrickWinner } from '$lib/domain/trick.js';
-	import BackLink from '$lib/ui/BackLink.svelte';
-	import PlayingCard from '$lib/ui/PlayingCard.svelte';
+	import { resolve } from '$app/paths';
+	import { SUITS, SUIT_NAMES, SUIT_SYMBOLS, cardLabel, isRedSuit } from '#lib/domain/cards.js';
+	import { createRng } from '#lib/domain/rng.js';
+	import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+	import { generateQuestion, type Question } from '#lib/domain/trainer.js';
+	import type { TrickWinner } from '#lib/domain/trick.js';
+	import BackLink from '#lib/ui/BackLink.svelte';
+	import PlayingCard from '#lib/ui/PlayingCard.svelte';
 	import {
 		emptyStats,
 		loadSaved,
 		saveState,
 		type TrumpChoice
-	} from '$lib/ui/persistence.js';
+	} from '#lib/ui/persistence.js';
 
 	const scheme = STANDARD_SCHEME;
 	const rng = createRng();
@@ -87,7 +87,7 @@
 </svelte:head>
 
 <main>
-	<BackLink href="{base}/" label="Home" />
+	<BackLink href={resolve('/')} label="Home" />
 	<header>
 		<h1>Forty-Fives Ranking Trainer</h1>
 		<p class="subtitle">Learn which card wins — the Maritime way.</p>
@@ -113,7 +113,7 @@
 				</button>
 			</div>
 			<p class="reference-link-wrap">
-				<a class="reference-link" href="{base}/trainer/reference">Ranking reference →</a>
+				<a class="reference-link" href={resolve('/trainer/reference')}>Ranking reference →</a>
 			</p>
 			<p class="scheme-note">
 				Rules: {scheme.name}. Regional variants (PEI, Northern&nbsp;NB, Cape&nbsp;Breton) are coming
@@ -182,7 +182,7 @@
 
 			<div class="quiz-footer">
 				<button type="button" class="small-button" onclick={changeTrump}>Change trump</button>
-				<a class="small-button" href="{base}/trainer/reference">Ranking reference</a>
+				<a class="small-button" href={resolve('/trainer/reference')}>Ranking reference</a>
 				<button type="button" class="small-button" onclick={resetScore}>Reset score</button>
 			</div>
 		</section>

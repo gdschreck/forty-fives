@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import StatsPage, { pct, type StatGroup } from '$lib/ui/StatsPage.svelte';
+	import { resolve } from '$app/paths';
+	import StatsPage, { pct, type StatGroup } from '#lib/ui/StatsPage.svelte';
 	import {
 		loadPlayStats,
 		savePlayStats,
 		emptyPlayStats,
 		type PlayStats
-	} from '$lib/ui/persistence.js';
+	} from '#lib/ui/persistence.js';
 
 	let stats = $state<PlayStats>(loadPlayStats());
 
@@ -41,7 +41,7 @@
 <StatsPage
 	title="Your Stats"
 	subtitle="Lifetime totals. Stored only on this device."
-	backHref="{base}/play"
+	backHref={resolve('/play')}
 	backLabel="Back to Play"
 	{groups}
 	onreset={resetStats}

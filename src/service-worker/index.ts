@@ -1,8 +1,3 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-
 /**
  * Offline support via SvelteKit's built-in service worker
  * (https://svelte.dev/docs/kit/service-workers). Strategy:
@@ -15,20 +10,21 @@
  *     works with no connection.
  */
 
-import { base, build, files, prerendered, version } from '$service-worker';
-
-const sw = self as unknown as ServiceWorkerGlobalScope;
+import { version } from '$app/env';
+import { assets, immutable, prerendered } from '$app/manifest';
+import { asset, resolve } from '$app/paths';
+import { self as sw } from '$app/service-worker';
 
 const CACHE = `forty-fives-${version}`;
-// `base` is '' at the root and e.g. '/forty-fives' for subpath hosting, so the
-// app-shell entry and offline fallback below resolve correctly either way.
+const home = resolve('/');
+const build = new Set(immutable.map(({ path }) => new URL(path, sw.registration.scope).pathname));
 // `.nojekyll` ships in static/ only to disable Jekyll on GitHub Pages — it is not
 // an app asset and a host may not serve a request for it, so exclude it from the
 // precache (cache.addAll rejects on any failed fetch, which fails the install).
 const ASSETS = [
 	...build,
-	...files.filter((f) => !f.endsWith('/.nojekyll')),
-	...new Set([...prerendered, `${base}/`])
+	...assets.filter(({ path }) => path !== '.nojekyll').map(({ path }) => asset(path)),
+	...new Set([home, ...prerendered.map(({ path }) => resolve(path))])
 ];
 
 sw.addEventListener('install', (event) => {
@@ -49,16 +45,12 @@ sw.addEventListener('activate', (event) => {
 	);
 });
 
-// Content-hashed app assets (a new build gives them new URLs), so a cached copy
-// is never stale — serve those cache-first.
-const immutable = new Set(build);
-
 sw.addEventListener('fetch', (event) => {
 	if (event.request.method !== 'GET') return;
 	const url = new URL(event.request.url);
 
 	// Immutable build assets: cache-first.
-	if (url.origin === location.origin && immutable.has(url.pathname)) {
+	if (url.origin === location.origin && build.has(url.pathname)) {
 		event.respondWith(
 			caches.open(CACHE).then(async (cache) => {
 				const cached = await cache.match(event.request);
@@ -86,7 +78,7 @@ sw.addEventListener('fetch', (event) => {
 				const cached = await cache.match(event.request);
 				if (cached) return cached;
 				if (event.request.mode === 'navigate') {
-					const shell = await cache.match(`${base}/`);
+					const shell = await cache.match(home);
 					if (shell) return shell;
 				}
 				throw err;

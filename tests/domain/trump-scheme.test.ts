@@ -4,8 +4,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import standardJson from '$lib/assets/trump-schemes/standard.json';
-import { card } from '$lib/domain/cards.js';
+import standardJson from '#lib/assets/trump-schemes/standard.json';
+import { card } from '#lib/domain/cards.js';
 import {
 	loadTrumpScheme,
 	isTrump,
@@ -13,7 +13,7 @@ import {
 	plainStrength,
 	trumpPosition,
 	type TrumpSchemeData
-} from '$lib/domain/trump-scheme.js';
+} from '#lib/domain/trump-scheme.js';
 
 const data = standardJson as TrumpSchemeData;
 

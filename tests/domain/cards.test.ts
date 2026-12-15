@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { FULL_DECK, card, cardId, cardLabel, parseCardId } from '$lib/domain/cards.js';
+import { FULL_DECK, card, cardId, cardLabel, parseCardId } from '#lib/domain/cards.js';
 
 describe('card model', () => {
 	it('has 52 distinct cards in the full deck', () => {

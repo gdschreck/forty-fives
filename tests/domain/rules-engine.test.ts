@@ -22,11 +22,11 @@ import {
 	isRedSuit,
 	parseCardId,
 	SUITS
-} from '$lib/domain/cards.js';
-import type { Card, Suit } from '$lib/domain/cards.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { analyzePlays, legalPlays } from '$lib/domain/rules-engine.js';
-import { createRng } from '$lib/domain/rng.js';
+} from '#lib/domain/cards.js';
+import type { Card, Suit } from '#lib/domain/cards.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { analyzePlays, legalPlays } from '#lib/domain/rules-engine.js';
+import { createRng } from '#lib/domain/rng.js';
 
 const scheme = STANDARD_SCHEME;
 

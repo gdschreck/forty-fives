@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { createRng } from '$lib/domain/rng.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import type { Card } from '$lib/domain/cards.js';
+import { createRng } from '#lib/domain/rng.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import type { Card } from '#lib/domain/cards.js';
 import {
 	startAuction,
 	placeBid,
@@ -17,9 +17,9 @@ import {
 	isAuctionGameOver,
 	AUCTION_SEATS,
 	type AuctionGameState
-} from '$lib/domain/auction-game-state.js';
-import type { AuctionSettingValues } from '$lib/domain/auction-config.js';
-import { handsPerGame } from '$lib/domain/auction-scoring.js';
+} from '#lib/domain/auction-game-state.js';
+import type { AuctionSettingValues } from '#lib/domain/auction-config.js';
+import { handsPerGame } from '#lib/domain/auction-scoring.js';
 
 const scheme = STANDARD_SCHEME;
 const NO_KITTY: AuctionSettingValues = {

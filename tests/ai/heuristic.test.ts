@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cardId, parseCardId, type Card } from '$lib/domain/cards.js';
+import { cardId, parseCardId, type Card } from '#lib/domain/cards.js';
 import {
 	currentSeat,
 	declineRob,
@@ -9,10 +9,10 @@ import {
 	startGame,
 	SEATS,
 	type GameState
-} from '$lib/domain/game-state.js';
-import { createRng } from '$lib/domain/rng.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { chooseCard, chooseRob } from '$lib/ai/heuristic.js';
+} from '#lib/domain/game-state.js';
+import { createRng } from '#lib/domain/rng.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { chooseCard, chooseRob } from '#lib/ai/heuristic.js';
 
 const scheme = STANDARD_SCHEME;
 const h = (...ids: string[]): Card[] => ids.map(parseCardId);

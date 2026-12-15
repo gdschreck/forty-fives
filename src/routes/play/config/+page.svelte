@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import BackLink from '$lib/ui/BackLink.svelte';
-	import { loadGame, saveGame, type GameSettings } from '$lib/ui/persistence.js';
+	import { resolve } from '$app/paths';
+	import BackLink from '#lib/ui/BackLink.svelte';
+	import { loadGame, saveGame, type GameSettings } from '#lib/ui/persistence.js';
 
 	// Forty-Fives (1v1) has no rules profiles — only the display & interaction
 	// preferences, which live in the game save alongside any in-progress game
@@ -28,7 +28,7 @@
 </svelte:head>
 
 <main>
-	<BackLink href="{base}/play" label="Back to Play" />
+	<BackLink href={resolve('/play')} label="Back to Play" />
 
 	<header>
 		<h1>Play Settings</h1>

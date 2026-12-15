@@ -27,8 +27,7 @@ no network calls.
 
 ### Prerequisites
 
-- **Node.js 20.19+, 22.12+, or 24+** (an LTS line; the tooling does not support odd-numbered
-  releases like Node 23) and npm.
+- **Node.js 22.17+ on the 22.x line, or Node.js 24+** and npm. Node 24 is recommended.
 - Any modern browser.
 
 > macOS + Homebrew tip: `brew install node` (the unversioned formula tracks the latest

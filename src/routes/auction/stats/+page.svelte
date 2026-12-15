@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import StatsPage, { pct, type StatGroup } from '$lib/ui/StatsPage.svelte';
+	import { resolve } from '$app/paths';
+	import StatsPage, { pct, type StatGroup } from '#lib/ui/StatsPage.svelte';
 	import {
 		loadAuctionStats,
 		saveAuctionStats,
 		emptyAuctionStats,
 		type AuctionStats
-	} from '$lib/ui/persistence.js';
+	} from '#lib/ui/persistence.js';
 
 	let stats = $state<AuctionStats>(loadAuctionStats());
 
@@ -41,7 +41,7 @@
 <StatsPage
 	title="Auction Stats"
 	subtitle="Lifetime totals for your team. Stored only on this device."
-	backHref="{base}/auction"
+	backHref={resolve('/auction')}
 	backLabel="Back to Auction"
 	{groups}
 	onreset={resetStats}

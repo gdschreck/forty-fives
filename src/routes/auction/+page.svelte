@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import {
 		cardLabel,
 		sameCard,
@@ -10,7 +10,7 @@
 		isRedSuit,
 		type Card,
 		type Suit
-	} from '$lib/domain/cards.js';
+	} from '#lib/domain/cards.js';
 	import {
 		startAuction,
 		placeBid,
@@ -26,35 +26,35 @@
 		isAuctionGameOver,
 		HUMAN_SEAT,
 		type AuctionGameState
-	} from '$lib/domain/auction-game-state.js';
-	import { teamOf, AUCTION_TARGET, handsPerGame } from '$lib/domain/auction-scoring.js';
-	import { legalBids, type BidValue } from '$lib/domain/bidding.js';
-	import { analyzePlays } from '$lib/domain/rules-engine.js';
-	import { isTrump } from '$lib/domain/trump-scheme.js';
-	import { sortHandStrongestFirst } from '$lib/ui/hand-order.js';
-	import { createRng } from '$lib/domain/rng.js';
-	import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
+	} from '#lib/domain/auction-game-state.js';
+	import { teamOf, AUCTION_TARGET, handsPerGame } from '#lib/domain/auction-scoring.js';
+	import { legalBids, type BidValue } from '#lib/domain/bidding.js';
+	import { analyzePlays } from '#lib/domain/rules-engine.js';
+	import { isTrump } from '#lib/domain/trump-scheme.js';
+	import { sortHandStrongestFirst } from '#lib/ui/hand-order.js';
+	import { createRng } from '#lib/domain/rng.js';
+	import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
 	import {
 		chooseBid,
 		chooseTrump,
 		chooseKittyDiscards,
 		chooseDraw,
 		chooseCardAuction
-	} from '$lib/ai/auction-ai.js';
-	import ArmedButton from '$lib/ui/ArmedButton.svelte';
-	import BackLink from '$lib/ui/BackLink.svelte';
-	import PlayingCard from '$lib/ui/PlayingCard.svelte';
-	import HelpDisclosure from '$lib/ui/HelpDisclosure.svelte';
-	import TrumpRankingHelp from '$lib/ui/TrumpRankingHelp.svelte';
-	import { PERSONA_AVATARS } from '$lib/ui/personas.js';
+	} from '#lib/ai/auction-ai.js';
+	import ArmedButton from '#lib/ui/ArmedButton.svelte';
+	import BackLink from '#lib/ui/BackLink.svelte';
+	import PlayingCard from '#lib/ui/PlayingCard.svelte';
+	import HelpDisclosure from '#lib/ui/HelpDisclosure.svelte';
+	import TrumpRankingHelp from '#lib/ui/TrumpRankingHelp.svelte';
+	import { PERSONA_AVATARS } from '#lib/ui/personas.js';
 	import {
 		loadAuctionGame,
 		saveAuctionGame,
 		loadAuctionConfig,
 		loadAuctionStats,
 		saveAuctionStats
-	} from '$lib/ui/persistence.js';
-	import { resolveConfig } from '$lib/domain/auction-config.js';
+	} from '#lib/ui/persistence.js';
+	import { resolveConfig } from '#lib/domain/auction-config.js';
 
 	const scheme = STANDARD_SCHEME;
 	const rng = createRng();
@@ -493,7 +493,7 @@
 </svelte:head>
 
 <main>
-	<BackLink href="{base}/" label="Home" />
+	<BackLink href={resolve('/')} label="Home" />
 
 	{#if game === null}
 		<header>
@@ -524,8 +524,8 @@
 			</div>
 			<button type="button" class="big-button start-button" onclick={newGame}>Start</button>
 			<p class="config-link-wrap">
-				<a class="config-link" href="{base}/auction/config">Configure →</a>
-				<a class="config-link" href="{base}/auction/stats">Stats →</a>
+				<a class="config-link" href={resolve('/auction/config')}>Configure →</a>
+				<a class="config-link" href={resolve('/auction/stats')}>Stats →</a>
 			</p>
 		</section>
 	{:else}

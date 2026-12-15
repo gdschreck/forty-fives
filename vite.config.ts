@@ -60,6 +60,7 @@ export default defineConfig({
 				runes: ({ filename }) => filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter(),
+			version: { pollInterval: 0 },
 			paths: { base },
 			// Don't let SvelteKit auto-register the service worker. Its auto-registration
 			// fires in dev too, as a `{ type: 'module' }` worker, which Chrome fails to

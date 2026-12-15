@@ -11,7 +11,7 @@ import {
 	resolveConfig,
 	normalizeAuctionConfig,
 	type AuctionConfig
-} from '$lib/domain/auction-config.js';
+} from '#lib/domain/auction-config.js';
 
 describe('auction config — settings registry', () => {
 	it('defines the three boolean settings, the integer setting, plus the three choice settings', () => {

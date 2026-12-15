@@ -5,10 +5,10 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { card } from '$lib/domain/cards.js';
-import type { Suit } from '$lib/domain/cards.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { trickWinner, explainTrick } from '$lib/domain/trick.js';
+import { card } from '#lib/domain/cards.js';
+import type { Suit } from '#lib/domain/cards.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { trickWinner, explainTrick } from '#lib/domain/trick.js';
 
 const scheme = STANDARD_SCHEME;
 

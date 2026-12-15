@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SUIT_NAMES, SUIT_SYMBOLS, isRedSuit, type Card } from '$lib/domain/cards.js';
+	import { SUIT_NAMES, SUIT_SYMBOLS, isRedSuit, type Card } from '#lib/domain/cards.js';
 
 	interface Props {
 		/** Omitted only for face-down cards. */

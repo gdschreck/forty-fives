@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { cardId } from '$lib/domain/cards.js';
-import { deal, dealAuction, shuffledDeck } from '$lib/domain/deck.js';
-import { createRng } from '$lib/domain/rng.js';
+import { cardId } from '#lib/domain/cards.js';
+import { deal, dealAuction, shuffledDeck } from '#lib/domain/deck.js';
+import { createRng } from '#lib/domain/rng.js';
 
 describe('shuffledDeck', () => {
 	it('contains all 52 distinct cards', () => {

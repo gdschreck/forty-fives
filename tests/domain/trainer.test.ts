@@ -5,12 +5,12 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { sameCard, SUITS } from '$lib/domain/cards.js';
-import { createRng } from '$lib/domain/rng.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { generateQuestion, QUESTION_CATEGORIES } from '$lib/domain/trainer.js';
-import { trickWinner } from '$lib/domain/trick.js';
-import { isTrump } from '$lib/domain/trump-scheme.js';
+import { sameCard, SUITS } from '#lib/domain/cards.js';
+import { createRng } from '#lib/domain/rng.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { generateQuestion, QUESTION_CATEGORIES } from '#lib/domain/trainer.js';
+import { trickWinner } from '#lib/domain/trick.js';
+import { isTrump } from '#lib/domain/trump-scheme.js';
 
 const scheme = STANDARD_SCHEME;
 const N = 2000;

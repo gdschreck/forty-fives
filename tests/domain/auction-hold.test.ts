@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { createRng } from '$lib/domain/rng.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
+import { createRng } from '#lib/domain/rng.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
 import {
 	startAuction,
 	placeBid,
@@ -8,9 +8,9 @@ import {
 	holdBid,
 	type AuctionGameState,
 	type AuctionPhase
-} from '$lib/domain/auction-game-state.js';
-import type { AuctionSettingValues } from '$lib/domain/auction-config.js';
-import type { BidValue } from '$lib/domain/bidding.js';
+} from '#lib/domain/auction-game-state.js';
+import type { AuctionSettingValues } from '#lib/domain/auction-config.js';
+import type { BidValue } from '#lib/domain/bidding.js';
 
 /*
  * The dealer's hold (ALLOW_HOLD, TODO-042): the dealer may match the standing

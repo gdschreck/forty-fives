@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { card, type Card } from '$lib/domain/cards.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import type { CompletedTrick } from '$lib/domain/game-state.js';
+import { card, type Card } from '#lib/domain/cards.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import type { CompletedTrick } from '#lib/domain/game-state.js';
 import {
 	scoreAuctionHand,
 	auctionGameWinner,
@@ -9,7 +9,7 @@ import {
 	handsPerGame,
 	teamOf,
 	seatsOfTeam
-} from '$lib/domain/auction-scoring.js';
+} from '#lib/domain/auction-scoring.js';
 
 /** Build a 4-seat completed trick (plays seated 0..3) with an explicit winner. */
 function trick(winner: number, cards: Card[]): CompletedTrick {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BID_VALUES, MIN_BID, MAX_BID, isBidValue, legalBids, canRaise } from '$lib/domain/bidding.js';
+import { BID_VALUES, MIN_BID, MAX_BID, isBidValue, legalBids, canRaise } from '#lib/domain/bidding.js';
 
 describe('bid values', () => {
 	it('are exactly 15/20/25/30 ascending', () => {

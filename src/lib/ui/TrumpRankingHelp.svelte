@@ -9,8 +9,8 @@
 		SUIT_NAMES,
 		SUIT_SYMBOLS,
 		type Suit
-	} from '$lib/domain/cards.js';
-	import type { TrumpScheme } from '$lib/domain/trump-scheme.js';
+	} from '#lib/domain/cards.js';
+	import type { TrumpScheme } from '#lib/domain/trump-scheme.js';
 	import HelpDisclosure from './HelpDisclosure.svelte';
 
 	interface Props {

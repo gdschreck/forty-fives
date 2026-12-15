@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import {
 		SETTINGS,
 		PROFILE_IDS,
@@ -7,8 +7,8 @@
 		isCustom,
 		type AuctionProfileId,
 		type AuctionSettingValues
-	} from '$lib/domain/auction-config.js';
-	import BackLink from '$lib/ui/BackLink.svelte';
+	} from '#lib/domain/auction-config.js';
+	import BackLink from '#lib/ui/BackLink.svelte';
 	import {
 		loadAuctionConfig,
 		saveAuctionConfig,
@@ -17,7 +17,7 @@
 		normalizeAuctionNames,
 		AUCTION_NAME_MAX_LEN,
 		type AuctionGameSettings
-	} from '$lib/ui/persistence.js';
+	} from '#lib/ui/persistence.js';
 
 	const initial = loadAuctionConfig();
 	// Display & interaction preferences (TODO-026) live in the auction game save
@@ -121,7 +121,7 @@
 </svelte:head>
 
 <main>
-	<BackLink href="{base}/auction" label="Back to Auction" />
+	<BackLink href={resolve('/auction')} label="Back to Auction" />
 
 	<header>
 		<h1>Auction Settings</h1>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 
 	// Privacy-first (SPEC §3): no in-app form (that would be a network call / data
 	// collection). Feedback leaves the app via mailto: or GitHub issues.
@@ -47,7 +47,7 @@
 		</a>
 	</div>
 
-	<p class="note"><a href="{base}/">← Home</a></p>
+	<p class="note"><a href={resolve('/')}>← Home</a></p>
 </main>
 
 <style>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import {
 		SUITS,
 		SUIT_NAMES,
@@ -7,10 +7,10 @@
 		isRedSuit,
 		parseCardId,
 		type Suit
-	} from '$lib/domain/cards.js';
-	import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-	import BackLink from '$lib/ui/BackLink.svelte';
-	import PlayingCard from '$lib/ui/PlayingCard.svelte';
+	} from '#lib/domain/cards.js';
+	import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+	import BackLink from '#lib/ui/BackLink.svelte';
+	import PlayingCard from '#lib/ui/PlayingCard.svelte';
 
 	const scheme = STANDARD_SCHEME;
 
@@ -33,7 +33,7 @@
 </svelte:head>
 
 <main>
-	<BackLink href="{base}/trainer" label="Back to Trainer" />
+	<BackLink href={resolve('/trainer')} label="Back to Trainer" />
 	<header>
 		<h1>Ranking Reference</h1>
 		<p class="subtitle">The order of the cards, at a glance.</p>

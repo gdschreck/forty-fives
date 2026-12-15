@@ -7,10 +7,10 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { card, cardId } from '$lib/domain/cards.js';
-import type { Rank, Suit } from '$lib/domain/cards.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { sortHandStrongestFirst } from '$lib/ui/hand-order.js';
+import { card, cardId } from '#lib/domain/cards.js';
+import type { Rank, Suit } from '#lib/domain/cards.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { sortHandStrongestFirst } from '#lib/ui/hand-order.js';
 
 const scheme = STANDARD_SCHEME;
 

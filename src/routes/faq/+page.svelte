@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 
 	// An answer is either plain text, or a sequence of segments where a segment is
 	// either a run of text or an in-app link (TODO-056). This keeps most answers as
@@ -33,7 +33,7 @@
 			q: 'We play Auction differently than this game.',
 			a: [
 				'We are listening! Please let us know the differences and where you are located. See ',
-				{ href: `${base}/feedback`, text: 'the Feedback page' },
+				{ href: resolve('/feedback'), text: 'the Feedback page' },
 				'. We will try and incorporate the changes.'
 			]
 		}
@@ -66,7 +66,7 @@
 		{/each}
 	</dl>
 
-	<p class="note"><a href="{base}/">← Home</a></p>
+	<p class="note"><a href={resolve('/')}>← Home</a></p>
 </main>
 
 <style>

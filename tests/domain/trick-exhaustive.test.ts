@@ -9,10 +9,10 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { FULL_DECK, cardLabel, isRedSuit, sameCard, SUITS } from '$lib/domain/cards.js';
-import type { Card, Suit } from '$lib/domain/cards.js';
-import { STANDARD_SCHEME } from '$lib/domain/schemes.js';
-import { trickWinner } from '$lib/domain/trick.js';
+import { FULL_DECK, cardLabel, isRedSuit, sameCard, SUITS } from '#lib/domain/cards.js';
+import type { Card, Suit } from '#lib/domain/cards.js';
+import { STANDARD_SCHEME } from '#lib/domain/schemes.js';
+import { trickWinner } from '#lib/domain/trick.js';
 
 // --- Independent oracle -----------------------------------------------------
 
